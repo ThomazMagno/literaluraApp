@@ -1,0 +1,27 @@
+package br.com.alura.literaluraapp.dtos;
+
+public enum Genero {
+    AÇÃO ("Action"),
+    ROMANCE ("Romance"),
+    CRIME ("Crime"),
+    COMÉDIA ("Comedy"),
+    DRAMA ("Drama"),
+    AVENTURA ("Adventure"),
+    FICÇÃO ("Fiction"),
+    DESCONHECIDO("Desconocido");
+
+    private String genero;
+
+    Genero(String generoGutendex) {
+        this.genero = generoGutendex;
+    }
+
+    public static Genero fromString(String text){
+        for (Genero generoEnum: Genero.values()){
+            if (generoEnum.genero.equals(text)){
+                return generoEnum;
+            }
+        }
+        return Genero.DESCONHECIDO;
+    }
+}
